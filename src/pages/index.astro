@@ -11,9 +11,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p class={css({ textStyle: "eyebrow", color: "muted" })}>
       werkzeug.dev — learning to work with ai
     </p>
-    <h1 class={css({ textStyle: "display", mt: "28px" })}>
-      ai is a tool.<br>tools need technique.
-    </h1>
+    <figure class={css({ mt: "28px" })}>
+      <blockquote>
+        <h1 class={css({ textStyle: "display", fontSize: "clamp(36px, 7vw, 96px)", maxW: "14em" })} lang="de">
+          „Denk an die Werkzeuge in einem Werkzeugkasten.“
+        </h1>
+      </blockquote>
+      <figcaption class={css({ textStyle: "eyebrow", color: "muted", mt: "20px" })}>
+        — ludwig wittgenstein, <cite lang="de">philosophische untersuchungen</cite> §11
+      </figcaption>
+    </figure>
     <p class={css({ textStyle: "lead", color: "body", maxW: "30em", mt: "40px" })}>
       werkzeug teaches teams to use ai like any good tool: on purpose, with no more than the job
       needs, and with every result checked.
