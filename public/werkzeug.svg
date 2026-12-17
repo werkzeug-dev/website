@@ -1,0 +1,69 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1024"
+  height="1024"
+  viewBox="0 0 64 64"
+  role="img"
+  aria-labelledby="title"
+>
+  <title id="title">werkzeug.dev</title>
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1">
+      <stop stop-color="#fcfbf6" />
+      <stop offset="1" stop-color="#dfded7" />
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#ffffff" />
+      <stop offset="1" stop-color="#b5b5ad" />
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#898b84" />
+      <stop offset="1" stop-color="#585b55" />
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#373a38" />
+      <stop offset="1" stop-color="#151715" />
+    </linearGradient>
+    <linearGradient id="orange" x2="0" y2="1">
+      <stop stop-color="#ff8329" />
+      <stop offset="1" stop-color="#ff4800" />
+    </linearGradient>
+    <linearGradient id="pin" x2="0" y2="1">
+      <stop stop-color="#e0e0d9" />
+      <stop offset="1" stop-color="#faf9f2" />
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.25" />
+    </filter>
+    <g id="rule">
+      <path d="M18 50 32 12M46 50 58 10" fill="none" stroke="url(#steel)" stroke-width="12" />
+      <path d="M6 10 18 50M32 12 46 50" fill="none" stroke="url(#ink)" stroke-width="12" />
+      <circle cx="18" cy="50" r="6" fill="#151715" />
+      <circle cx="46" cy="50" r="6" fill="#151715" />
+      <circle cx="32" cy="12" r="6" fill="#373a38" />
+    </g>
+  </defs>
+  <g transform="translate(0 0)">
+    <path
+      d="M32 1C19 1 12 1 6.5 6.5S1 19 1 32s0 20 5.5 25.5S19 63 32 63s20 0 25.5-5.5S63 45 63 32 63 12 57.5 6.5 45 1 32 1Z"
+      fill="url(#tile)"
+      stroke="url(#edge)"
+      stroke-width=".6"
+    />
+    <g transform="translate(8 8.3) scale(.75)">
+      <use href="#rule" transform="translate(0 2)" filter="url(#soft)" opacity=".44" />
+      <use href="#rule" />
+      <path
+        transform="translate(6 10) rotate(-16.6992)"
+        stroke="#eeeDE7"
+        stroke-width="1.45"
+        d="M-6 5h6M-6 10h3M-6 15h3M-6 20h3M-6 25h6"
+      />
+      <g fill="url(#pin)" stroke="#101210" stroke-width=".55">
+        <circle cx="18" cy="50" r="2.85" />
+        <circle cx="46" cy="50" r="2.85" />
+      </g>
+      <circle cx="32" cy="12" r="4.1" fill="url(#orange)" stroke="#171815" stroke-width="0.65" />
+    </g>
+  </g>
+</svg>

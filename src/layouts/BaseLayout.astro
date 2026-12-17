@@ -41,6 +41,7 @@ const navLink = css({
     <meta name="theme-color" content="#f3f2ee">
     <link rel="canonical" href={canonical}>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="sitemap" href="/sitemap-index.xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content={siteName}>
@@ -50,17 +51,22 @@ const navLink = css({
     {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>
-    <header class:list={[page(), bar, css({ alignItems: "baseline", py: "28px" })]}>
+    <header class:list={[page(), bar, css({ alignItems: "center", py: "28px" })]}>
       <a
         class={css({
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "8px",
           fontWeight: "700",
           fontSize: "24px",
           letterSpacing: "-0.045em",
           textDecoration: "none",
         })}
         href="/"
-        >werkzeug</a
       >
+        <img src="/werkzeug.svg" width="36" height="36" alt="">
+        werkzeug
+      </a>
       <nav
         class={css({ display: "flex", flexWrap: "wrap", gap: "4px 28px", fontSize: "15px" })}
         aria-label="Main"
