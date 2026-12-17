@@ -7,7 +7,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout
   description="werkzeug teaches teams to use ai like any good tool: on purpose, with no more than the job needs, and with every result checked."
 >
-  <section class:list={[page(), css({ pt: "96px", pb: "128px" })]}>
+  <section class:list={[page(), css({ pt: "hero", pb: "end" })]}>
     <p class={css({ textStyle: "eyebrow", color: "muted" })}>
       werkzeug.dev — learning to work with ai
     </p>
@@ -30,7 +30,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </p>
   </section>
 
-  <section class:list={[page(), css({ pb: "128px" })]} aria-labelledby="hardened-skills">
+  <section class:list={[page(), css({ pb: "end" })]} aria-labelledby="hardened-skills">
     <h2
       class={css({
         textStyle: "sectionTitle",

@@ -28,14 +28,8 @@ export default defineConfig({
   include: ["./src/**/*.{ts,astro}"],
   outdir: "styled-system",
   theme: {
+    breakpoints: { sm: "640px" },
     tokens: {
-      colors: {
-        bg: { value: "#f3f2ee" },
-        ink: { value: "#1a1a18" },
-        body: { value: "#33322f" },
-        muted: { value: "#5e5d58" },
-        rule: { value: "#d8d7d1" },
-      },
       fonts: {
         sans: { value: '"Helvetica Neue", Helvetica, var(--font-sans)' },
         mono: { value: "var(--font-mono)" },
@@ -47,10 +41,34 @@ export default defineConfig({
         gutter: { value: "clamp(20px, 4vw, 40px)" },
       },
     },
+    semanticTokens: {
+      // Every text colour passes 4.5:1 on its background in both modes.
+      colors: {
+        bg: { value: { base: "#f3f2ee", _dark: "#161614" } },
+        ink: { value: { base: "#1a1a18", _dark: "#ecebe6" } },
+        body: { value: { base: "#33322f", _dark: "#cfcec8" } },
+        muted: { value: { base: "#5e5d58", _dark: "#9a9992" } },
+        rule: { value: { base: "#d8d7d1", _dark: "#34332f" } },
+      },
+      spacing: {
+        hero: { value: "clamp(40px, 8vw, 96px)" },
+        section: { value: "clamp(64px, 9vw, 96px)" },
+        end: { value: "clamp(80px, 11vw, 128px)" },
+      },
+    },
     textStyles,
   },
+  conditions: { extend: { dark: '[data-theme="dark"] &' } },
   globalCss: {
-    html: { colorScheme: "light", textSizeAdjust: "100%" },
+    html: {
+      colorScheme: "light",
+      textSizeAdjust: "100%",
+      _dark: { colorScheme: "dark" },
+      "@media (prefers-reduced-motion: no-preference)": { scrollBehavior: "smooth" },
+    },
+    "h1, h2, h3": { textWrap: "balance" },
+    p: { textWrap: "pretty" },
+    "section[id]": { scrollMarginTop: "24px" },
     body: { bg: "bg", color: "ink", fontFamily: "sans", WebkitFontSmoothing: "antialiased" },
     a: {
       textDecoration: "underline",

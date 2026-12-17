@@ -18,30 +18,47 @@ import {
 } from "../data/hardened-skills";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Muted highlighting on the warm off-white; every colour passes 4.5:1 on #f3f2ee.
-const theme = {
-  name: "werkzeug",
-  type: "light" as const,
-  colors: { "editor.foreground": "#1a1a18", "editor.background": "#00000000" },
+// Muted highlighting; every colour passes 4.5:1 on the page background of its mode.
+type Palette = { ink: string; key: string; value: string; muted: string; flag: string };
+const highlight = (type: "light" | "dark", c: Palette) => ({
+  name: `werkzeug-${type}`,
+  type,
+  colors: { "editor.foreground": c.ink, "editor.background": "#00000000" },
   tokenColors: [
-    { scope: ["entity.name.tag", "variable.other.readwrite"], settings: { foreground: "#1f4e79" } },
-    { scope: ["string", "constant"], settings: { foreground: "#2e6b34" } },
+    { scope: ["entity.name.tag", "variable.other.readwrite"], settings: { foreground: c.key } },
+    { scope: ["string", "constant"], settings: { foreground: c.value } },
     {
       scope: ["punctuation", "keyword.operator", "entity.other.document"],
-      settings: { foreground: "#5e5d58" },
+      settings: { foreground: c.muted },
     },
-    { scope: ["comment"], settings: { foreground: "#5e5d58", fontStyle: "italic" } },
+    { scope: ["comment"], settings: { foreground: c.muted, fontStyle: "italic" } },
     {
       scope: ["entity.name.command", "support.function", "entity.name.function"],
       settings: { fontStyle: "bold" },
     },
-    { scope: ["constant.other.option"], settings: { foreground: "#9a4a12" } },
+    { scope: ["constant.other.option"], settings: { foreground: c.flag } },
   ],
+});
+const themes = {
+  light: highlight("light", {
+    ink: "#1a1a18",
+    key: "#1f4e79",
+    value: "#2e6b34",
+    muted: "#5e5d58",
+    flag: "#9a4a12",
+  }),
+  dark: highlight("dark", {
+    ink: "#ecebe6",
+    key: "#8fb8e0",
+    value: "#9ccc96",
+    muted: "#9a9992",
+    flag: "#e3a06c",
+  }),
 };
 
 const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === id) + 1;
 
-const part = [page(), css({ pb: "96px" })];
+const part = [page(), css({ pb: "section" })];
 const rule = css({ pt: "20px", borderTop: "1px solid token(colors.rule)" });
 const split = css({
   display: "flex",
@@ -90,14 +107,23 @@ const terms = css({
   "& dd, & .def": { flex: "3 1 480px", textStyle: "row", lineHeight: "1.55", color: "body" },
 });
 const links = css({ display: "flex", flexWrap: "wrap", gap: "8px 28px", fontWeight: "500" });
-const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "23px" } });
+const code = css({
+  "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "23px" },
+  _dark: {
+    "& pre, & pre span": {
+      color: "var(--shiki-dark) !important",
+      fontStyle: "var(--shiki-dark-font-style) !important",
+      fontWeight: "var(--shiki-dark-font-weight) !important",
+    },
+  },
+});
 ---
 
 <BaseLayout
   title="hardened skills"
   description="a hardened skill is an agent skill with a manifest: what it may read, write, run and reach, and a digest for every file. specification 0.1.0."
 >
-  <section class:list={[page(), css({ pt: "72px", pb: "96px" })]}>
+  <section class:list={[page(), css({ pt: "hero", pb: "section" })]}>
     <p class={css({ textStyle: "eyebrow", color: "muted" })}>
       <a href="/">werkzeug</a>{" / hardened skills"}
     </p>
@@ -125,12 +151,15 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
         <div class={listHead}>on this page</div>
         <ol
           class:list={[
-            rows,
             numbered,
             css({
-              "& > li": { py: "7px", fontSize: "15px" },
+              "& > li": {
+                alignItems: "center",
+                fontSize: "15px",
+                borderBottom: "1px solid token(colors.rule)",
+              },
               "& > li > span:first-child": { w: "20px" },
-              "& a": { textDecoration: "none" },
+              "& a": { flex: 1, py: "8px", textDecoration: "none" },
             }),
           ]}
         >
@@ -159,7 +188,7 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
         </p>
       </div>
       <div class:list={["wide", code]}>
-        <Code code={exampleManifest} lang="yaml" theme={theme} />
+        <Code code={exampleManifest} lang="yaml" themes={themes} />
       </div>
     </div>
   </section>
@@ -313,7 +342,7 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
         </p>
       </div>
       <div class:list={["wide", code]}>
-        <Code code={tryCommands} lang="shellscript" theme={theme} />
+        <Code code={tryCommands} lang="shellscript" themes={themes} />
       </div>
     </div>
   </section>
@@ -326,11 +355,11 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
         and test data. neither has independent certification, and no complete conformance claim is
         made.
       </p>
-      <div class:list={[gapTop, css({ overflowX: "auto" })]}>
+      <div class:list={[gapTop, css({ sm: { overflowX: "auto" } })]}>
         <table
           class={css({
             w: "100%",
-            minW: "620px",
+            sm: { minW: "620px" },
             borderCollapse: "collapse",
             textStyle: "row",
             lineHeight: "1.45",
@@ -345,6 +374,17 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
             },
             "& td": { py: "11px", pr: "16px", borderBottom: "1px solid token(colors.rule)" },
             "& td + td": { color: "body" },
+            smDown: {
+              "& thead": { srOnly: true },
+              "& tr": {
+                display: "block",
+                py: "12px",
+                borderBottom: "1px solid token(colors.rule)",
+              },
+              "& td": { display: "block", py: "2px", pr: 0, borderBottom: "none" },
+              "& td:first-child": { fontWeight: "500", pb: "6px" },
+              "& td + td::before": { content: "attr(data-label) ': '", color: "muted" },
+            },
           })}
         >
           <thead>
@@ -358,8 +398,8 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
             {status.map(([check, amboss, python]) => (
               <tr>
                 <td>{check}</td>
-                <td>{amboss}</td>
-                <td>{python}</td>
+                <td data-label="amboss">{amboss}</td>
+                <td data-label="python">{python}</td>
               </tr>
             ))}
           </tbody>
@@ -391,7 +431,7 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
     </div>
   </section>
 
-  <section class:list={[page(), css({ pb: "128px" })]} id="governance">
+  <section class:list={[page(), css({ pb: "end" })]} id="governance">
     <div class={rule}>
       <h2 class={partTitle}><span>{n("governance")}</span>status and governance</h2>
       <div class:list={[split, gapTop]}>
