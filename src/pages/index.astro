@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  description="werkzeug teaches teams to use ai like any good tool: on purpose, with no more than the job needs, and with every result checked."
+>
+  <section class="wrap hero">
+    <p class="eyebrow">werkzeug.dev — learning to work with ai</p>
+    <h1 class="display">ai is a tool.<br>tools need technique.</h1>
+    <p class="lead">
+      werkzeug teaches teams to use ai like any good tool: on purpose, with no more than the job
+      needs, and with every result checked.
+    </p>
+  </section>
+
+  <section class="wrap teaser" aria-labelledby="hardened-skills">
+    <h2 class="section-title" id="hardened-skills">hardened skills</h2>
+    <p class="note">specification 0.1.0 · editor’s draft</p>
+    <p class="text">
+      an agent skill tells an agent how to do a task. a hardened skill also declares what it may
+      read, write, run and reach, with a digest for every file. the harness asks once, enforces what
+      it can, and says plainly what it cannot.
+    </p>
+    <p class="links"><a href="/hardened-skills/">read about hardened skills</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+.teaser {
+  padding-bottom: 128px;
+}
+
+.teaser .note {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.teaser .text {
+  max-width: 40em;
+  margin-top: 40px;
+  font-size: 19px;
+}
+
+.teaser .links {
+  margin-top: 28px;
+}
+</style>

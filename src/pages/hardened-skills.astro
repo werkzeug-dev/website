@@ -1,0 +1,378 @@
+---
+import { Code } from "astro:components";
+import {
+  askAgain,
+  blob,
+  capabilities,
+  exampleManifest,
+  isolated,
+  limits,
+  parts,
+  releaseCriteria,
+  repo,
+  riskClasses,
+  status,
+  tryCommands,
+} from "../data/hardened-skills";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Muted highlighting on the warm off-white; every colour passes 4.5:1 on #f3f2ee.
+const theme = {
+  name: "werkzeug",
+  type: "light" as const,
+  colors: { "editor.foreground": "#1a1a18", "editor.background": "#00000000" },
+  tokenColors: [
+    { scope: ["entity.name.tag", "variable.other.readwrite"], settings: { foreground: "#1f4e79" } },
+    { scope: ["string", "constant"], settings: { foreground: "#2e6b34" } },
+    {
+      scope: ["punctuation", "keyword.operator", "entity.other.document"],
+      settings: { foreground: "#5e5d58" },
+    },
+    { scope: ["comment"], settings: { foreground: "#5e5d58", fontStyle: "italic" } },
+    {
+      scope: ["entity.name.command", "support.function", "entity.name.function"],
+      settings: { fontStyle: "bold" },
+    },
+    { scope: ["constant.other.option"], settings: { foreground: "#9a4a12" } },
+  ],
+};
+
+const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === id) + 1;
+---
+
+<BaseLayout
+  title="hardened skills"
+  description="a hardened skill is an agent skill with a manifest: what it may read, write, run and reach, and a digest for every file. specification 0.1.0."
+>
+  <section class="wrap intro">
+    <p class="eyebrow"><a href="/">werkzeug</a> / hardened skills</p>
+    <h1 class="display">hardened skills</h1>
+    <p class="note">specification 0.1.0 · editor’s draft · this version can change</p>
+    <div class="split">
+      <div class="wide stack">
+        <p class="lead">
+          an agent skill tells an agent how to do a task. a hardened skill also carries a manifest:
+          what the task may read, write, run and reach, and a digest for every file.
+        </p>
+        <p class="text">
+          the harness that runs the agent reads the manifest, asks the user once, enforces what it
+          can, and says plainly what it cannot. everything a skill does not declare is denied.
+        </p>
+        <p class="links">
+          <a href={`${blob}/contract/0.1.0/README.md`}>read the specification</a>
+          <a href={`${blob}/IMPLEMENTING.md`}>implement it</a>
+          <a href={`${blob}/contract/0.1.0/conformance/README.md`}>run the tests</a>
+        </p>
+      </div>
+      <nav class="narrow" aria-label="On this page">
+        <div class="list-head">on this page</div>
+        <ol class="rows numbered toc">
+          {parts.map(([id, label], i) => <li><span>{i + 1}</span><a href={`#${id}`}>{label}</a></li>)}
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="wrap part" id="example">
+    <div class="split">
+      <div class="narrow stack">
+        <h2 class="part-title"><span>{n("example")}</span>an example</h2>
+        <p class="text">
+          the <code>research</code> skill from the registry. it may read the repository, write
+          markdown files in it, search, and reach public hosts. nothing else.
+        </p>
+        <p class="note">
+          the manifest sits in the skill’s own frontmatter. an ordinary agent skills loader can
+          ignore it.
+        </p>
+      </div>
+      <div class="wide code"><Code code={exampleManifest} lang="yaml" theme={theme} /></div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="layers">
+    <div>
+      <h2 class="part-title"><span>{n("layers")}</span>two layers</h2>
+      <div class="split gap-top">
+        <div class="stack-s">
+          <h3 class="sub-title">manifest</h3>
+          <p class="text">
+            what a skill declares, how it is verified, how consent works. every harness implements
+            it.
+          </p>
+        </div>
+        <div class="stack-s">
+          <h3 class="sub-title">isolated profile</h3>
+          <p class="text">
+            how a harness runs a skill so the declaration is enforced. for harnesses that can
+            sandbox. a harness with only the manifest layer still conforms, and labels its runs not
+            isolated.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="capabilities">
+    <div>
+      <h2 class="part-title"><span>{n("capabilities")}</span>capabilities</h2>
+      <p class="text measure">
+        every field is optional. a harness refuses a manifest with an unknown field or value.
+        outward means the effect leaves the run and cannot be undone by discarding local changes.
+      </p>
+      <dl class="terms gap-top">
+        {capabilities.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <p class="note measure">
+        some targets stay out of reach even when a granted path covers them: credentials such as
+        <code>.ssh</code>, <code>.aws</code> or <code>.env*</code>, agent configuration, and files
+        that ci or an editor runs on its own.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap part" id="risk">
+    <div>
+      <h2 class="part-title"><span>{n("risk")}</span>risk classes</h2>
+      <p class="text measure">
+        every skill has exactly one, the first that applies. an organization can set a policy over
+        them, such as “allow read-only and local-write; allow exec only from signers we trust”. a
+        policy can narrow what a skill declares, never widen it.
+      </p>
+      <ol class="terms gap-top">
+        {riskClasses.map(([key, value]) => <li><span class="term">{key}</span><span class="def">{value}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap part" id="consent">
+    <div class="split">
+      <div class="narrow stack">
+        <h2 class="part-title"><span>{n("consent")}</span>consent</h2>
+        <p class="text">
+          before the first run, the harness shows in its own words who made the skill, its risk
+          class, every grant with paths and hosts resolved, every host that can receive data, and
+          which actions it will confirm as they happen.
+        </p>
+        <p class="note">
+          text the author wrote is shown as plain text, marked as the author’s, and kept apart from
+          the harness’s own words.
+        </p>
+      </div>
+      <div class="wide">
+        <div class="list-head">on a later run, the harness asks again when</div>
+        <ul class="rows">
+          {askAgain.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="note measure">
+          same digest and covered grants: it does not ask. narrowing alone never needs consent.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="enforcement">
+    <div>
+      <h2 class="part-title"><span>{n("enforcement")}</span>enforcement levels</h2>
+      <p class="text measure">
+        the harness names one level for every run, at consent and when the run starts.
+      </p>
+      <div class="split gap-top">
+        <div class="stack-s">
+          <h3 class="sub-title mono">isolated</h3>
+          <p class="text">
+            every requirement of the isolated profile holds. if one cannot be provided, the run must
+            not be called isolated.
+          </p>
+        </div>
+        <div class="stack-s">
+          <h3 class="sub-title mono">not isolated</h3>
+          <p class="text">
+            grants map to the harness’s own permission rules. the skill acts with the user’s access
+            where those rules allow. outward actions are confirmed every time.
+          </p>
+        </div>
+      </div>
+      <div class="list-head gap-top">the isolated profile</div>
+      <ol class="rows numbered profile">
+        {isolated.map(([id, text]) => <li><span>{id}</span><span>{text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap part" id="try">
+    <div class="split">
+      <div class="narrow stack">
+        <h2 class="part-title"><span>{n("try")}</span>try it</h2>
+        <p class="text">
+          inspect the outline example with both implementations, from the repository root. neither
+          command runs the skill.
+        </p>
+        <p class="note">
+          both must report the same manifest digest, context <code>isolated</code> and risk class
+          <code>read-only</code>.
+        </p>
+      </div>
+      <div class="wide code"><Code code={tryCommands} lang="shellscript" theme={theme} /></div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="implementations">
+    <div>
+      <h2 class="part-title"><span>{n("implementations")}</span>implementations</h2>
+      <p class="text measure">
+        two implementations live in the repository, with separate parsing code and the same schema
+        and test data. neither has independent certification, and no complete conformance claim is
+        made.
+      </p>
+      <div class="table gap-top">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">check</th>
+              <th scope="col">amboss (rust)</th>
+              <th scope="col">python checker</th>
+            </tr>
+          </thead>
+          <tbody>
+            {status.map(([check, amboss, python]) => <tr><td>{check}</td><td>{amboss}</td><td>{python}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="note measure">
+        the <a href={`${blob}/registry/README.md`}>registry</a> holds 33 hardened versions of skills
+        from one upstream project, each keeping its upstream licence. it checks manifests, not
+        whether tasks succeed.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap part" id="limits">
+    <div>
+      <h2 class="part-title"><span>{n("limits")}</span>what it does not do</h2>
+      <ul class="rows measure gap-top limits">
+        {limits.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="note">
+        <a href={`${blob}/SECURITY.md`}>threat model and how to report a problem</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap part last" id="governance">
+    <div>
+      <h2 class="part-title"><span>{n("governance")}</span>status and governance</h2>
+      <div class="split gap-top">
+        <div class="stack-s">
+          <h3 class="sub-title">how it changes</h3>
+          <p class="text">
+            anyone can file a proposal, submit a test case or implement the specification. no
+            membership, and no need to use amboss.
+          </p>
+          <p class="text">
+            a proposal brings its text, a compatibility analysis and positive and negative tests.
+            review runs at least 14 days. acceptance needs two named reviews, one from an
+            implementer outside the author’s project.
+          </p>
+          <p class="text">
+            a published version never changes. a breaking change gets a new version; old versions
+            stay available.
+          </p>
+          <p class="links"><a href={`${blob}/GOVERNANCE.md`}>propose a change</a></p>
+        </div>
+        <div class="stack-s">
+          <h3 class="sub-title">before 1.0</h3>
+          <p class="text">public evidence for each of these. the current draft has not met them.</p>
+          <ul class="rows">
+            {releaseCriteria.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="note measure gap-top">
+        hardened skills extends agent skills. it has no endorsement from the agent skills or mcp
+        projects. the specification text is licensed cc by 4.0; software, schemas and test data
+        apache-2.0; registry skills keep their upstream licences. source:
+        <a href={repo}>github.com/werkzeug-dev/hardened-skills</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+.intro {
+  padding-block: 72px 96px;
+}
+
+.intro .display {
+  margin-top: 20px;
+}
+
+.intro > .note {
+  margin-top: 12px;
+}
+
+.intro > .split {
+  margin-top: 48px;
+  gap: 48px 64px;
+}
+
+.intro .lead {
+  max-width: none;
+}
+
+.intro .wide .text {
+  font-size: 18px;
+}
+
+.toc a {
+  text-decoration: none;
+}
+
+.toc li {
+  padding-block: 7px;
+  font-size: 15px;
+}
+
+.toc li > span:first-child {
+  width: 20px;
+}
+
+.part > div > .text,
+.part > div > .note,
+.wide > .note {
+  margin-top: 16px;
+}
+
+.gap-top {
+  margin-top: 28px;
+}
+
+.measure {
+  max-width: 42em;
+}
+
+.stack-s > * + * {
+  margin-top: 10px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  column-gap: 48px;
+}
+
+.limits li {
+  font-size: 17px;
+  color: var(--body);
+}
+
+.last {
+  padding-bottom: 128px;
+}
+</style>

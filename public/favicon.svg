@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>werkzeug</title>
+  <rect width="32" height="32" rx="6" fill="#1a1a18" />
+  <text
+    x="16"
+    y="23"
+    text-anchor="middle"
+    font-family="Helvetica Neue, Helvetica, Arial, sans-serif"
+    font-weight="700"
+    font-size="22"
+    letter-spacing="-1"
+    fill="#f3f2ee"
+  >
+    w
+  </text>
+</svg>
