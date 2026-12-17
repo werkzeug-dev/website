@@ -1,0 +1,11 @@
+body:
+  - type: textarea
+    attributes:
+      label: What would you like to know about werkzeug.dev?
+      description: For a page question, include its URL. For a build question, include the step that failed.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did you try?
+      description: List any commands you ran. Remove secrets from the output.
