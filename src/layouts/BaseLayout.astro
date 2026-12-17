@@ -1,6 +1,8 @@
 ---
 import { Font } from "astro:assets";
-import "../styles/global.css";
+import { css } from "../../styled-system/css";
+import { page } from "../../styled-system/patterns";
+import "../styles/index.css";
 
 interface Props {
   title?: string;
@@ -13,6 +15,18 @@ const siteName = "werkzeug.dev";
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const current = Astro.url.pathname;
+
+const bar = css({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "12px 40px",
+  justifyContent: "space-between",
+});
+const navLink = css({
+  py: "12px",
+  textDecoration: "none",
+  "&[aria-current=page]": { fontWeight: "500" },
+});
 ---
 
 <!doctype html>
@@ -36,22 +50,37 @@ const current = Astro.url.pathname;
     {noindex && <meta name="robots" content="noindex, nofollow" />}
   </head>
   <body>
-    <header class="wrap site-header">
-      <a class="wordmark" href="/">werkzeug</a>
-      <nav class="site-nav" aria-label="Main">
+    <header class:list={[page(), bar, css({ alignItems: "baseline", py: "28px" })]}>
+      <a
+        class={css({ fontWeight: "700", fontSize: "24px", letterSpacing: "-0.045em", textDecoration: "none" })}
+        href="/"
+        >werkzeug</a
+      >
+      <nav
+        class={css({ display: "flex", flexWrap: "wrap", gap: "4px 28px", fontSize: "15px" })}
+        aria-label="Main"
+      >
         <a
+          class={navLink}
           href="/hardened-skills/"
           aria-current={current.startsWith("/hardened-skills") ? "page" : undefined}
           >hardened skills</a
         >
-        <a class="external" href="https://github.com/werkzeug-dev">github</a>
+        <a class:list={[navLink, css({ color: "muted" })]} href="https://github.com/werkzeug-dev"
+          >github</a
+        >
       </nav>
     </header>
     <main>
       <slot />
     </main>
-    <footer class="wrap">
-      <div class="site-footer">
+    <footer class={page()}>
+      <div
+        class:list={[
+          bar,
+          css({ pt: "32px", pb: "48px", borderTop: "1px solid token(colors.rule)", color: "muted", textStyle: "small" }),
+        ]}
+      >
         <span>werkzeug.dev — tools for working with ai</span>
         <a href="https://github.com/werkzeug-dev">github.com/werkzeug-dev</a>
       </div>

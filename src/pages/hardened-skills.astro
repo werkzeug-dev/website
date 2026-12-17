@@ -1,5 +1,7 @@
 ---
 import { Code } from "astro:components";
+import { css } from "../../styled-system/css";
+import { page } from "../../styled-system/patterns";
 import {
   askAgain,
   blob,
@@ -38,72 +40,131 @@ const theme = {
 };
 
 const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === id) + 1;
+
+const part = [page(), css({ pb: "96px" })];
+const rule = css({ pt: "20px", borderTop: "1px solid token(colors.rule)" });
+const split = css({
+  display: "flex",
+  flexWrap: "wrap",
+  gap: "32px 64px",
+  "& > *": { flex: "1 1 400px", minW: 0 },
+  "& > .narrow": { flex: "1 1 280px" },
+  "& > .wide": { flex: "2 1 480px" },
+});
+const stack = css({ "& > * + *": { mt: "16px" } });
+const stackS = css({ "& > * + *": { mt: "10px" } });
+const partTitle = css({
+  textStyle: "partTitle",
+  "& > span": { mr: "12px", color: "muted", fontWeight: "400" },
+});
+const subTitle = css({ textStyle: "subTitle" });
+const subMono = css({ fontFamily: "mono", fontSize: "16px" });
+const text = css({ textStyle: "text", color: "body" });
+const measure = css({ textStyle: "text", color: "body", maxW: "42em", mt: "16px" });
+const note = css({ textStyle: "note", color: "muted" });
+const noteBlock = css({ textStyle: "note", color: "muted", maxW: "42em", mt: "16px" });
+const gapTop = css({ mt: "28px" });
+const listHead = css({
+  textStyle: "note",
+  color: "muted",
+  pb: "8px",
+  borderBottom: "1px solid token(colors.rule)",
+});
+const rows = css({
+  "& > li": { textStyle: "row", py: "12px", borderBottom: "1px solid token(colors.rule)" },
+});
+const numbered = css({
+  "& > li": { display: "flex", gap: "14px" },
+  "& > li > span:first-child": { flex: "none", w: "32px", color: "muted" },
+});
+const terms = css({
+  mt: "28px",
+  "& > *": {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "4px 32px",
+    py: "14px",
+    borderBottom: "1px solid token(colors.rule)",
+  },
+  "& dt, & .term": { flex: "1 1 200px", fontFamily: "mono", fontSize: "15px" },
+  "& dd, & .def": { flex: "3 1 480px", textStyle: "row", lineHeight: "1.55", color: "body" },
+});
+const links = css({ display: "flex", flexWrap: "wrap", gap: "8px 28px", fontWeight: "500" });
+const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "23px" } });
 ---
 
 <BaseLayout
   title="hardened skills"
   description="a hardened skill is an agent skill with a manifest: what it may read, write, run and reach, and a digest for every file. specification 0.1.0."
 >
-  <section class="wrap intro">
-    <p class="eyebrow"><a href="/">werkzeug</a> / hardened skills</p>
-    <h1 class="display">hardened skills</h1>
-    <p class="note">specification 0.1.0 · editor’s draft · this version can change</p>
-    <div class="split">
-      <div class="wide stack">
-        <p class="lead">
+  <section class:list={[page(), css({ pt: "72px", pb: "96px" })]}>
+    <p class={css({ textStyle: "eyebrow", color: "muted" })}>
+      <a href="/">werkzeug</a>{" / hardened skills"}
+    </p>
+    <h1 class={css({ textStyle: "display", mt: "20px" })}>hardened skills</h1>
+    <p class:list={[note, css({ mt: "12px" })]}>
+      specification 0.1.0 · editor’s draft · this version can change
+    </p>
+    <div class:list={[split, css({ mt: "48px", gap: "48px 64px" })]}>
+      <div class:list={["wide", stack]}>
+        <p class={css({ textStyle: "lead" })}>
           an agent skill tells an agent how to do a task. a hardened skill also carries a manifest:
           what the task may read, write, run and reach, and a digest for every file.
         </p>
-        <p class="text">
+        <p class:list={[text, css({ fontSize: "18px" })]}>
           the harness that runs the agent reads the manifest, asks the user once, enforces what it
           can, and says plainly what it cannot. everything a skill does not declare is denied.
         </p>
-        <p class="links">
+        <p class={links}>
           <a href={`${blob}/contract/0.1.0/README.md`}>read the specification</a>
           <a href={`${blob}/IMPLEMENTING.md`}>implement it</a>
           <a href={`${blob}/contract/0.1.0/conformance/README.md`}>run the tests</a>
         </p>
       </div>
       <nav class="narrow" aria-label="On this page">
-        <div class="list-head">on this page</div>
-        <ol class="rows numbered toc">
+        <div class={listHead}>on this page</div>
+        <ol
+          class:list={[rows, numbered, css({ "& > li": { py: "7px", fontSize: "15px" }, "& > li > span:first-child": { w: "20px" }, "& a": { textDecoration: "none" } })]}
+        >
           {parts.map(([id, label], i) => <li><span>{i + 1}</span><a href={`#${id}`}>{label}</a></li>)}
         </ol>
       </nav>
     </div>
   </section>
 
-  <section class="wrap part" id="example">
-    <div class="split">
-      <div class="narrow stack">
-        <h2 class="part-title"><span>{n("example")}</span>an example</h2>
-        <p class="text">
+  <section class:list={[...part]} id="example">
+    <div class:list={[split, rule]}>
+      <div class:list={["narrow", stack]}>
+        <h2 class={partTitle}><span>{n("example")}</span>an example</h2>
+        <p class={text}>
           the <code>research</code> skill from the registry. it may read the repository, write
           markdown files in it, search, and reach public hosts. nothing else.
         </p>
-        <p class="note">
+        <p class={note}>
           the manifest sits in the skill’s own frontmatter. an ordinary agent skills loader can
           ignore it.
         </p>
       </div>
-      <div class="wide code"><Code code={exampleManifest} lang="yaml" theme={theme} /></div>
+      <div class:list={["wide", code]}>
+        <Code code={exampleManifest} lang="yaml" theme={theme} />
+      </div>
     </div>
   </section>
 
-  <section class="wrap part" id="layers">
-    <div>
-      <h2 class="part-title"><span>{n("layers")}</span>two layers</h2>
-      <div class="split gap-top">
-        <div class="stack-s">
-          <h3 class="sub-title">manifest</h3>
-          <p class="text">
+  <section class:list={[...part]} id="layers">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("layers")}</span>two layers</h2>
+      <div class:list={[split, gapTop]}>
+        <div class={stackS}>
+          <h3 class={subTitle}>manifest</h3>
+          <p class={text}>
             what a skill declares, how it is verified, how consent works. every harness implements
             it.
           </p>
         </div>
-        <div class="stack-s">
-          <h3 class="sub-title">isolated profile</h3>
-          <p class="text">
+        <div class={stackS}>
+          <h3 class={subTitle}>isolated profile</h3>
+          <p class={text}>
             how a harness runs a skill so the declaration is enforced. for harnesses that can
             sandbox. a harness with only the manifest layer still conforms, and labels its runs not
             isolated.
@@ -113,17 +174,17 @@ const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === 
     </div>
   </section>
 
-  <section class="wrap part" id="capabilities">
-    <div>
-      <h2 class="part-title"><span>{n("capabilities")}</span>capabilities</h2>
-      <p class="text measure">
+  <section class:list={[...part]} id="capabilities">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("capabilities")}</span>capabilities</h2>
+      <p class={measure}>
         every field is optional. a harness refuses a manifest with an unknown field or value.
         outward means the effect leaves the run and cannot be undone by discarding local changes.
       </p>
-      <dl class="terms gap-top">
+      <dl class={terms}>
         {capabilities.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
       </dl>
-      <p class="note measure">
+      <p class={noteBlock}>
         some targets stay out of reach even when a granted path covers them: credentials such as
         <code>.ssh</code>, <code>.aws</code> or <code>.env*</code>, agent configuration, and files
         that ci or an editor runs on its own.
@@ -131,102 +192,108 @@ const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === 
     </div>
   </section>
 
-  <section class="wrap part" id="risk">
-    <div>
-      <h2 class="part-title"><span>{n("risk")}</span>risk classes</h2>
-      <p class="text measure">
+  <section class:list={[...part]} id="risk">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("risk")}</span>risk classes</h2>
+      <p class={measure}>
         every skill has exactly one, the first that applies. an organization can set a policy over
         them, such as “allow read-only and local-write; allow exec only from signers we trust”. a
         policy can narrow what a skill declares, never widen it.
       </p>
-      <ol class="terms gap-top">
+      <ol class={terms}>
         {riskClasses.map(([key, value]) => <li><span class="term">{key}</span><span class="def">{value}</span></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="wrap part" id="consent">
-    <div class="split">
-      <div class="narrow stack">
-        <h2 class="part-title"><span>{n("consent")}</span>consent</h2>
-        <p class="text">
+  <section class:list={[...part]} id="consent">
+    <div class:list={[split, rule]}>
+      <div class:list={["narrow", stack]}>
+        <h2 class={partTitle}><span>{n("consent")}</span>consent</h2>
+        <p class={text}>
           before the first run, the harness shows in its own words who made the skill, its risk
           class, every grant with paths and hosts resolved, every host that can receive data, and
           which actions it will confirm as they happen.
         </p>
-        <p class="note">
+        <p class={note}>
           text the author wrote is shown as plain text, marked as the author’s, and kept apart from
           the harness’s own words.
         </p>
       </div>
       <div class="wide">
-        <div class="list-head">on a later run, the harness asks again when</div>
-        <ul class="rows">
+        <div class={listHead}>on a later run, the harness asks again when</div>
+        <ul class={rows}>
           {askAgain.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="note measure">
+        <p class={noteBlock}>
           same digest and covered grants: it does not ask. narrowing alone never needs consent.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="wrap part" id="enforcement">
-    <div>
-      <h2 class="part-title"><span>{n("enforcement")}</span>enforcement levels</h2>
-      <p class="text measure">
+  <section class:list={[...part]} id="enforcement">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("enforcement")}</span>enforcement levels</h2>
+      <p class={measure}>
         the harness names one level for every run, at consent and when the run starts.
       </p>
-      <div class="split gap-top">
-        <div class="stack-s">
-          <h3 class="sub-title mono">isolated</h3>
-          <p class="text">
+      <div class:list={[split, gapTop]}>
+        <div class={stackS}>
+          <h3 class={subMono}>isolated</h3>
+          <p class={text}>
             every requirement of the isolated profile holds. if one cannot be provided, the run must
             not be called isolated.
           </p>
         </div>
-        <div class="stack-s">
-          <h3 class="sub-title mono">not isolated</h3>
-          <p class="text">
+        <div class={stackS}>
+          <h3 class={subMono}>not isolated</h3>
+          <p class={text}>
             grants map to the harness’s own permission rules. the skill acts with the user’s access
             where those rules allow. outward actions are confirmed every time.
           </p>
         </div>
       </div>
-      <div class="list-head gap-top">the isolated profile</div>
-      <ol class="rows numbered profile">
+      <div class:list={[listHead, gapTop]}>the isolated profile</div>
+      <ol
+        class:list={[rows, numbered, css({ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", columnGap: "48px" })]}
+      >
         {isolated.map(([id, text]) => <li><span>{id}</span><span>{text}</span></li>)}
       </ol>
     </div>
   </section>
 
-  <section class="wrap part" id="try">
-    <div class="split">
-      <div class="narrow stack">
-        <h2 class="part-title"><span>{n("try")}</span>try it</h2>
-        <p class="text">
+  <section class:list={[...part]} id="try">
+    <div class:list={[split, rule]}>
+      <div class:list={["narrow", stack]}>
+        <h2 class={partTitle}><span>{n("try")}</span>try it</h2>
+        <p class={text}>
           inspect the outline example with both implementations, from the repository root. neither
           command runs the skill.
         </p>
-        <p class="note">
+        <p class={note}>
           both must report the same manifest digest, context <code>isolated</code> and risk class
           <code>read-only</code>.
         </p>
       </div>
-      <div class="wide code"><Code code={tryCommands} lang="shellscript" theme={theme} /></div>
+      <div class:list={["wide", code]}>
+        <Code code={tryCommands} lang="shellscript" theme={theme} />
+      </div>
     </div>
   </section>
 
-  <section class="wrap part" id="implementations">
-    <div>
-      <h2 class="part-title"><span>{n("implementations")}</span>implementations</h2>
-      <p class="text measure">
+  <section class:list={[...part]} id="implementations">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("implementations")}</span>implementations</h2>
+      <p class={measure}>
         two implementations live in the repository, with separate parsing code and the same schema
         and test data. neither has independent certification, and no complete conformance claim is
         made.
       </p>
-      <div class="table gap-top">
-        <table>
+      <div class:list={[gapTop, css({ overflowX: "auto" })]}>
+        <table
+          class={css({ w: "100%", minW: "620px", borderCollapse: "collapse", textStyle: "row", lineHeight: "1.45", "& th": { py: "10px", pr: "16px", borderBottom: "1px solid token(colors.ink)", color: "muted", fontSize: "14px", fontWeight: "400", textAlign: "left" }, "& td": { py: "11px", pr: "16px", borderBottom: "1px solid token(colors.rule)" }, "& td + td": { color: "body" } })}
+        >
           <thead>
             <tr>
               <th scope="col">check</th>
@@ -239,7 +306,7 @@ const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === 
           </tbody>
         </table>
       </div>
-      <p class="note measure">
+      <p class={noteBlock}>
         the <a href={`${blob}/registry/README.md`}>registry</a> holds 33 hardened versions of skills
         from one upstream project, each keeping its upstream licence. it checks manifests, not
         whether tasks succeed.
@@ -247,48 +314,50 @@ const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === 
     </div>
   </section>
 
-  <section class="wrap part" id="limits">
-    <div>
-      <h2 class="part-title"><span>{n("limits")}</span>what it does not do</h2>
-      <ul class="rows measure gap-top limits">
+  <section class:list={[...part]} id="limits">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("limits")}</span>what it does not do</h2>
+      <ul
+        class:list={[rows, gapTop, css({ maxW: "42em", "& > li": { fontSize: "17px", color: "body" } })]}
+      >
         {limits.map((item) => <li>{item}</li>)}
       </ul>
-      <p class="note">
+      <p class={note}>
         <a href={`${blob}/SECURITY.md`}>threat model and how to report a problem</a>
       </p>
     </div>
   </section>
 
-  <section class="wrap part last" id="governance">
-    <div>
-      <h2 class="part-title"><span>{n("governance")}</span>status and governance</h2>
-      <div class="split gap-top">
-        <div class="stack-s">
-          <h3 class="sub-title">how it changes</h3>
-          <p class="text">
+  <section class:list={[page(), css({ pb: "128px" })]} id="governance">
+    <div class={rule}>
+      <h2 class={partTitle}><span>{n("governance")}</span>status and governance</h2>
+      <div class:list={[split, gapTop]}>
+        <div class={stackS}>
+          <h3 class={subTitle}>how it changes</h3>
+          <p class={text}>
             anyone can file a proposal, submit a test case or implement the specification. no
             membership, and no need to use amboss.
           </p>
-          <p class="text">
+          <p class={text}>
             a proposal brings its text, a compatibility analysis and positive and negative tests.
             review runs at least 14 days. acceptance needs two named reviews, one from an
             implementer outside the author’s project.
           </p>
-          <p class="text">
+          <p class={text}>
             a published version never changes. a breaking change gets a new version; old versions
             stay available.
           </p>
-          <p class="links"><a href={`${blob}/GOVERNANCE.md`}>propose a change</a></p>
+          <p class={links}><a href={`${blob}/GOVERNANCE.md`}>propose a change</a></p>
         </div>
-        <div class="stack-s">
-          <h3 class="sub-title">before 1.0</h3>
-          <p class="text">public evidence for each of these. the current draft has not met them.</p>
-          <ul class="rows">
+        <div class={stackS}>
+          <h3 class={subTitle}>before 1.0</h3>
+          <p class={text}>public evidence for each of these. the current draft has not met them.</p>
+          <ul class={rows}>
             {releaseCriteria.map((item) => <li>{item}</li>)}
           </ul>
         </div>
       </div>
-      <p class="note measure gap-top">
+      <p class:list={[noteBlock, gapTop]}>
         hardened skills extends agent skills. it has no endorsement from the agent skills or mcp
         projects. the specification text is licensed cc by 4.0; software, schemas and test data
         apache-2.0; registry skills keep their upstream licences. source:
@@ -297,82 +366,3 @@ const n = (id: (typeof parts)[number][0]) => parts.findIndex(([key]) => key === 
     </div>
   </section>
 </BaseLayout>
-
-<style>
-.intro {
-  padding-block: 72px 96px;
-}
-
-.intro .display {
-  margin-top: 20px;
-}
-
-.intro > .note {
-  margin-top: 12px;
-}
-
-.intro > .split {
-  margin-top: 48px;
-  gap: 48px 64px;
-}
-
-.intro .lead {
-  max-width: none;
-}
-
-.intro .wide .text {
-  font-size: 18px;
-}
-
-.toc a {
-  text-decoration: none;
-}
-
-.toc li {
-  padding-block: 7px;
-  font-size: 15px;
-}
-
-.toc li > span:first-child {
-  width: 20px;
-}
-
-.part > div > .text,
-.part > div > .note,
-.wide > .note {
-  margin-top: 16px;
-}
-
-.gap-top {
-  margin-top: 28px;
-}
-
-.measure {
-  max-width: 42em;
-}
-
-.stack-s > * + * {
-  margin-top: 10px;
-}
-
-.mono {
-  font-family: var(--mono);
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.profile {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  column-gap: 48px;
-}
-
-.limits li {
-  font-size: 17px;
-  color: var(--body);
-}
-
-.last {
-  padding-bottom: 128px;
-}
-</style>
