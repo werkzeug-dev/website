@@ -52,7 +52,12 @@ const navLink = css({
   <body>
     <header class:list={[page(), bar, css({ alignItems: "baseline", py: "28px" })]}>
       <a
-        class={css({ fontWeight: "700", fontSize: "24px", letterSpacing: "-0.045em", textDecoration: "none" })}
+        class={css({
+          fontWeight: "700",
+          fontSize: "24px",
+          letterSpacing: "-0.045em",
+          textDecoration: "none",
+        })}
         href="/"
         >werkzeug</a
       >
@@ -78,7 +83,13 @@ const navLink = css({
       <div
         class:list={[
           bar,
-          css({ pt: "32px", pb: "48px", borderTop: "1px solid token(colors.rule)", color: "muted", textStyle: "small" }),
+          css({
+            pt: "32px",
+            pb: "48px",
+            borderTop: "1px solid token(colors.rule)",
+            color: "muted",
+            textStyle: "small",
+          }),
         ]}
       >
         <span>werkzeug.dev — tools for working with ai</span>

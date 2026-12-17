@@ -124,9 +124,22 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
       <nav class="narrow" aria-label="On this page">
         <div class={listHead}>on this page</div>
         <ol
-          class:list={[rows, numbered, css({ "& > li": { py: "7px", fontSize: "15px" }, "& > li > span:first-child": { w: "20px" }, "& a": { textDecoration: "none" } })]}
+          class:list={[
+            rows,
+            numbered,
+            css({
+              "& > li": { py: "7px", fontSize: "15px" },
+              "& > li > span:first-child": { w: "20px" },
+              "& a": { textDecoration: "none" },
+            }),
+          ]}
         >
-          {parts.map(([id, label], i) => <li><span>{i + 1}</span><a href={`#${id}`}>{label}</a></li>)}
+          {parts.map(([id, label], i) => (
+            <li>
+              <span>{i + 1}</span>
+              <a href={`#${id}`}>{label}</a>
+            </li>
+          ))}
         </ol>
       </nav>
     </div>
@@ -182,7 +195,12 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
         outward means the effect leaves the run and cannot be undone by discarding local changes.
       </p>
       <dl class={terms}>
-        {capabilities.map(([key, value]) => <div><dt>{key}</dt><dd>{value}</dd></div>)}
+        {capabilities.map(([key, value]) => (
+          <div>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
       </dl>
       <p class={noteBlock}>
         some targets stay out of reach even when a granted path covers them: credentials such as
@@ -201,7 +219,12 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
         policy can narrow what a skill declares, never widen it.
       </p>
       <ol class={terms}>
-        {riskClasses.map(([key, value]) => <li><span class="term">{key}</span><span class="def">{value}</span></li>)}
+        {riskClasses.map(([key, value]) => (
+          <li>
+            <span class="term">{key}</span>
+            <span class="def">{value}</span>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -256,9 +279,22 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
       </div>
       <div class:list={[listHead, gapTop]}>the isolated profile</div>
       <ol
-        class:list={[rows, numbered, css({ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", columnGap: "48px" })]}
+        class:list={[
+          rows,
+          numbered,
+          css({
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
+            columnGap: "48px",
+          }),
+        ]}
       >
-        {isolated.map(([id, text]) => <li><span>{id}</span><span>{text}</span></li>)}
+        {isolated.map(([id, text]) => (
+          <li>
+            <span>{id}</span>
+            <span>{text}</span>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
@@ -292,7 +328,24 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
       </p>
       <div class:list={[gapTop, css({ overflowX: "auto" })]}>
         <table
-          class={css({ w: "100%", minW: "620px", borderCollapse: "collapse", textStyle: "row", lineHeight: "1.45", "& th": { py: "10px", pr: "16px", borderBottom: "1px solid token(colors.ink)", color: "muted", fontSize: "14px", fontWeight: "400", textAlign: "left" }, "& td": { py: "11px", pr: "16px", borderBottom: "1px solid token(colors.rule)" }, "& td + td": { color: "body" } })}
+          class={css({
+            w: "100%",
+            minW: "620px",
+            borderCollapse: "collapse",
+            textStyle: "row",
+            lineHeight: "1.45",
+            "& th": {
+              py: "10px",
+              pr: "16px",
+              borderBottom: "1px solid token(colors.ink)",
+              color: "muted",
+              fontSize: "14px",
+              fontWeight: "400",
+              textAlign: "left",
+            },
+            "& td": { py: "11px", pr: "16px", borderBottom: "1px solid token(colors.rule)" },
+            "& td + td": { color: "body" },
+          })}
         >
           <thead>
             <tr>
@@ -302,7 +355,13 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
             </tr>
           </thead>
           <tbody>
-            {status.map(([check, amboss, python]) => <tr><td>{check}</td><td>{amboss}</td><td>{python}</td></tr>)}
+            {status.map(([check, amboss, python]) => (
+              <tr>
+                <td>{check}</td>
+                <td>{amboss}</td>
+                <td>{python}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -318,7 +377,11 @@ const code = css({ "& pre": { overflowX: "auto", fontSize: "14px", lineHeight: "
     <div class={rule}>
       <h2 class={partTitle}><span>{n("limits")}</span>what it does not do</h2>
       <ul
-        class:list={[rows, gapTop, css({ maxW: "42em", "& > li": { fontSize: "17px", color: "body" } })]}
+        class:list={[
+          rows,
+          gapTop,
+          css({ maxW: "42em", "& > li": { fontSize: "17px", color: "body" } }),
+        ]}
       >
         {limits.map((item) => <li>{item}</li>)}
       </ul>

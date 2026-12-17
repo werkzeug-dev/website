@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.0",
+  "packageManager": "bun@1.4.5",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=26.15.1"
   },
   "scripts": {
     "prepare": "panda codegen",
@@ -13,21 +13,21 @@
     "check": "panda codegen && astro check && biome check .",
     "format": "biome check --write .",
     "build": "panda codegen && astro check && astro build",
-    "preview": "WRANGLER_LOG_PATH=/tmp/werkzeug-dev-wrangler.log wrangler dev --port 8787",
-    "deploy:dry-run": "bun run build && WRANGLER_LOG_PATH=/tmp/werkzeug-dev-wrangler.log wrangler deploy --dry-run",
-    "deploy": "bun run build && WRANGLER_LOG_PATH=/tmp/werkzeug-dev-wrangler.log wrangler deploy"
+    "preview": "astro preview",
+    "deploy:dry-run": "bun run build && cf deploy dist --dry-run",
+    "deploy": "bun run build && cf deploy dist"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.3",
-    "astro": "7.2.4"
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
-    "@biomejs/biome": "2.5.10",
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.11",
     "@pandacss/dev": "2.7.0",
     "@pandacss/preset-base": "2.7.0",
-    "@types/node": "24.13.3",
-    "typescript": "6.0.3",
-    "wrangler": "4.125.0"
+    "@types/node": "26.6.12",
+    "cf": "1.1.0",
+    "typescript": "6.0.3"
   }
 }
