@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.google(),
       name: "Inter Tight",
       cssVariable: "--font-sans",
       weights: [400, 500, 700],
@@ -22,7 +22,7 @@ export default defineConfig({
       display: "swap",
     },
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.google(),
       name: "JetBrains Mono",
       cssVariable: "--font-mono",
       weights: [400, 600],
