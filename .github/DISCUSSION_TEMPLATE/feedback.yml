@@ -1,0 +1,17 @@
+body:
+  - type: input
+    attributes:
+      label: Page URL
+      description: Paste the address of the page on werkzeug.dev.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What needs to change?
+      description: Describe the broken link, unclear text or display problem. What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Browser and device
+      description: For display problems, include the browser version and screen size.
