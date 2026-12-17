@@ -73,10 +73,14 @@ const navLink = css({
         href="/"
       >
         <img
-          class={css({ w: { base: "32px", sm: "36px" }, h: "auto" })}
-          src="/werkzeug.svg"
-          width="36"
-          height="36"
+          class={css({
+            w: { base: "34px", sm: "40px" },
+            h: "auto",
+            _dark: { filter: "invert(1) hue-rotate(180deg)" },
+          })}
+          src="/logo.svg"
+          width="50"
+          height="42"
           alt=""
         >
         werkzeug
@@ -96,9 +100,26 @@ const navLink = css({
           aria-current={current.startsWith("/hardened-skills") ? "page" : undefined}
           >hardened skills</a
         >
-        <a class:list={[navLink, css({ color: "muted" })]} href="https://github.com/werkzeug-dev"
+        <a
+          class:list={[navLink, css({ color: "muted", smDown: { display: "none" } })]}
+          href="https://github.com/werkzeug-dev"
           >github</a
         >
+        <button
+          class:list={[
+            navLink,
+            css({
+              cursor: "pointer",
+              color: "muted",
+              _hover: { color: "ink" },
+              _focusVisible: { outline: "2px solid token(colors.ink)", outlineOffset: "4px" },
+            }),
+          ]}
+          type="button"
+          id="theme-toggle"
+        >
+          dark
+        </button>
       </nav>
     </header>
     <main>
@@ -118,37 +139,18 @@ const navLink = css({
         ]}
       >
         <span>werkzeug.dev — tools for working with ai</span>
-        <span
-          class={css({
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "4px 28px",
-            "& > *": { py: "4px" },
-          })}
+        <a class={css({ py: "4px" })} href="https://github.com/werkzeug-dev"
+          >github.com/werkzeug-dev</a
         >
-          <button
-            class={css({
-              cursor: "pointer",
-              textDecoration: "underline",
-              textDecorationThickness: "1px",
-              textUnderlineOffset: "4px",
-              _hover: { color: "ink" },
-              _focusVisible: { outline: "2px solid token(colors.ink)", outlineOffset: "4px" },
-            })}
-            type="button"
-            id="theme-toggle"
-          >
-            dark mode
-          </button>
-          <a href="https://github.com/werkzeug-dev">github.com/werkzeug-dev</a>
-        </span>
       </div>
     </footer>
     <script>
     const toggle = document.getElementById("theme-toggle") as HTMLButtonElement;
     const root = document.documentElement;
     const label = () => {
-      toggle.textContent = root.dataset.theme === "dark" ? "light mode" : "dark mode";
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      toggle.textContent = next;
+      toggle.ariaLabel = `${next} mode`;
     };
     label();
     toggle.addEventListener("click", () => {
